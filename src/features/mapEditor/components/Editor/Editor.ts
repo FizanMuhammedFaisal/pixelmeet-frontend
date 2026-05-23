@@ -23,6 +23,7 @@ import {
 } from './ToolControls'
 import { TILE_SIZE, WORLD_HEIGHT, WORLD_WIDTH } from '../../types/config'
 import { reBuildMap } from '../../utils/deserializeJson'
+import { throttle } from '../../utils/throttle'
 
 PIXI.extensions.add(PIXI.CullerPlugin)
 
@@ -157,6 +158,7 @@ export class Editor extends App {
       newLayer.visible = data.visible
       newLayer.zIndex = data.zindex
       newLayer.cullable = true
+
       newLayer.cullArea = this.viewport.getVisibleBounds()
       newLayer.cullableChildren = true
       this.layersContainer.addChild(newLayer)
@@ -184,10 +186,10 @@ export class Editor extends App {
          layer.zIndex = neworder.length - i
       }
    }
-   updateCoordinates = (e: PIXI.FederatedPointerEvent) => {
+   updateCoordinates = throttle((e: PIXI.FederatedPointerEvent) => {
       const w = this.viewport.toWorld(e)
       this.setCoordinates!({ x: w.x, y: w.y })
-   }
+   }, 16) // ~60fps
 
    tileSelectionChanged = () => {
       this.ghostSprite?.destroy()
@@ -246,4 +248,5 @@ export class Editor extends App {
          buckerfill: makeBucketFillTool(this),
       }
    }
+
 }

@@ -1,83 +1,99 @@
-# PixelMeet
+# PixelMeet — Frontend
 
-A 2D virtual collaborative platform inspired by Gather.town, enabling real-time social interactions in customizable pixel-art spaces.
+A 2D virtual collaborative platform inspired by Gather.town. Real-time social interactions in customizable pixel-art spaces.
 
-## 🌟 Key Features
+This repo is the **frontend** (React + TypeScript + Vite). The backend lives separately.
 
-- **Virtual Spaces**
-   - Customizable 2D environments
-   - Real-time multiplayer interactions
-   - Proximity-based audio/video chat
-   - Interactive objects and furniture
-   - Private spaces and meeting rooms
+## Status
 
-- **Social Features**
-   - Avatar customization
-   - Emotes and reactions
-   - Text chat with emoji support
-   - Private messaging
-   - Group formations
+Active development. Implemented surfaces:
 
-- **Space Management**
-   - Built-in map editor
-   - Template spaces
-   - Custom asset support
-   - Space permissions
-   - User management
+- **Game world** — players spawn in a tile-based world and move an avatar. Built with Phaser.
+- **Map editor** — admin tool for building/editing maps (layers, tilesets, tiles, brushes, dnd-kit-powered panels). Built with Pixi.js + `pixi-viewport` + `@pixi/tilemap`.
+- **Auth** — email/password + Google OAuth, password reset, OTP verification.
+- **Admin dashboard** — assets, tags, categories, maps, users, avatars, settings.
 
-## 🛠️ Technology Stack
+Planned (not yet implemented in this repo): WebRTC proximity audio/video, in-world chat.
 
-- **Frontend**: React + TypeScript + Vite
-- **Game Engine**: Pixi.js
-- **State Management**: Zustand
-- **Real-time Communication**: WebRTC
-- **Styling**: Tailwind CSS
-- **Backend**: [Your backend tech stack]
+## Tech stack
 
-## 🚀 Getting Started
+- **Build**: Vite 7
+- **Language**: TypeScript 5.8 (strict)
+- **UI**: React 19, Tailwind CSS v4, shadcn-style components, Radix primitives, lucide-react
+- **State**: Zustand 5 (in-memory; no persist), Tanstack Query 5
+- **Forms & validation**: react-hook-form 7 + Zod 4
+- **Routing**: react-router v7
+- **Game engine**: Phaser 3 (world), Pixi.js 8 (map editor)
+- **Auth**: `@react-oauth/google`, axios with refresh-token interceptor
 
-1. Clone the repository
+## Getting started
+
+This project uses **pnpm** (declared via `packageManager` in `package.json`). Do not use npm or yarn — the lockfile is `pnpm-lock.yaml`.
 
 ```bash
-git clone https://github.com/FizanMuhammedFaisal/pixelmeet-frontend.git
+# install
+pnpm install
+
+# dev server
+pnpm dev
+
+# typecheck only
+pnpm typecheck
+
+# lint
+pnpm lint
+
+# production build (runs tsc -b first)
+pnpm build
+
+# preview production build
+pnpm preview
 ```
 
-2. Install dependencies
+## Configuration
 
-```bash
-cd pixelmeet-frontend
-npm install
+Copy `.env.example` to `.env` and fill in:
+
+```env
+VITE_BACKEND_URL=http://localhost:8000
+VITE_GOOGLE_CLIENT_ID=your-google-oauth-client-id
+VITE_S3_BASE_URL=https://your-bucket.s3.region.amazonaws.com
 ```
 
-3. Start development server
+`.env` is gitignored.
 
-```bash
-npm run dev
+## Project layout
+
+See [`docs/projectStructure.md`](docs/projectStructure.md) for the canonical folder layout. High-level:
+
+```
+src/
+├── app/          # providers, routes, guards, global zustand stores
+├── api/          # axios config + endpoint constants
+├── components/ui # shadcn-style primitives
+├── features/     # feature-scoped code (auth, game, mapEditor, dashboard, space)
+├── pages/        # thin route wrappers (admin, user)
+└── shared/       # cross-feature: layout, hooks, lib, services, schema, types
 ```
 
-## 🎮 Space Controls
+## Game controls
 
-- **WASD/Arrow Keys**: Move avatar
-- **E**: Interact with objects
-- **Space**: Action button
-- **Tab**: Open menu
-- **M**: Toggle map
-- **V**: Toggle video
-- **M**: Toggle microphone
+World:
 
-## 🔧 Configuration
+- **WASD / Arrow keys** — move avatar
+- **E** — interact
+- **Space** — action
+- **Tab** — open menu
+- **V** — toggle video
+- **N** — toggle microphone
 
-Create a `.env` file or change the example.env
+Map editor: hotkeys are defined in `src/features/mapEditor/components/Editor/ToolControls.ts`.
 
-## 🤝 Contributing
+## Contributing
 
-We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING.md) before submitting pull requests.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for commit conventions and workflow. This repo uses commitlint + husky; commits must follow Conventional Commits.
 
-## 📝 License
+## Links
 
-[Add your license information here]
-
-## 🔗 Links
-
-- [Documentation](docs/)
-- [Bug Reports](https://github.com/FizanMuhammedFaisal/pixelmeet-frontend/issues)
+- [Project structure](docs/projectStructure.md)
+- [Issues](https://github.com/FizanMuhammedFaisal/pixelmeet-frontend/issues)

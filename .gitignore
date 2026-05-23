@@ -24,3 +24,7 @@ yarn.lock
 *.sln
 *.sw?
 .env
+
+# Claude Code project context (local only)
+CLAUDE.md
+.claude/

@@ -11,8 +11,8 @@ import { useCreateCategory, useRestoreCategory } from '../../../hooks/categories
 import SubmitButton from '../../../../../../../components/ui/submit-button'
 import { useAssetCategoriesStore } from '../../../../../../../app/store/admin/categoriesTab.store'
 import { queryClient } from '../../../../../../../api/config/queryClient'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { AlertCircle, RotateCcw } from 'lucide-react'
+import { Alert } from '@/components/ui/alert'
+import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { categoryServices } from '../../../services/category'
 
@@ -131,33 +131,24 @@ export function CreateCategoryForm() {
          </div>
 
          <div className="space-y-8">
-            {form.formState.errors.root && (
+            {conflictingId && form.formState.errors.root && (
                <Alert variant="destructive" className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                     <AlertCircle className="h-4 w-4" />
-                     <div>
-                        <AlertTitle>Error</AlertTitle>
-                        <AlertDescription>{form.formState.errors.root.message}</AlertDescription>
-                     </div>
-                  </div>
-                  {conflictingId && (
-                     <Button
-                        size="sm"
-                        variant="outline"
-                        className="bg-white text-destructive border-destructive hover:bg-destructive/10"
-                        onClick={handleRestore}
-                        disabled={isRestoring}
-                     >
-                        {isRestoring ? (
-                           'Restoring...'
-                        ) : (
-                           <>
-                              <RotateCcw className="mr-2 h-4 w-4" />
-                              Restore Category
-                           </>
-                        )}
-                     </Button>
-                  )}
+                  <Button
+                     size="sm"
+                     variant="outline"
+                     className="bg-white text-destructive border-destructive hover:bg-destructive/10"
+                     onClick={handleRestore}
+                     disabled={isRestoring}
+                  >
+                     {isRestoring ? (
+                        'Restoring...'
+                     ) : (
+                        <>
+                           <RotateCcw className="mr-2 h-4 w-4" />
+                           Restore Category
+                        </>
+                     )}
+                  </Button>
                </Alert>
             )}
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

@@ -4,6 +4,8 @@ import './index.css'
 import App from './App.tsx'
 import { AppProvider } from './app/providers/AppProvider.tsx'
 
+console.log('PixelMeet frontend starting up')
+
 createRoot(document.getElementById('root')!).render(
    <StrictMode>
       <AppProvider>

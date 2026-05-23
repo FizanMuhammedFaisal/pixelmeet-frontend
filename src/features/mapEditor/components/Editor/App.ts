@@ -2,7 +2,7 @@ import { Application } from 'pixi.js'
 import { Viewport } from 'pixi-viewport'
 import type { ThemeType } from '../../types/types'
 import { WORLD_HEIGHT, WORLD_WIDTH } from '../../types/config'
-import type { Map, MapWithManifest } from '@/shared/types'
+import type { MapWithManifest } from '@/shared/types'
 import { initDevtools } from '@pixi/devtools'
 
 export class App {
@@ -35,10 +35,12 @@ export class App {
             .trim() ?? '#573022'
       this.accentColor = this.themeMode == 'dark' ? this.resolvedDark : this.resolvedLight
       await this.app.init({
-         antialias: true,
+         antialias: false, // Disable for pixel art - sharper tiles, better perf
          resizeTo: container,
          backgroundColor: this.backgroundColor,
-         roundPixels: true,
+         roundPixels: true, // Keeps pixels crisp for tile-based editor
+         powerPreference: 'high-performance', // Request dedicated GPU
+         // resolution: window.devicePixelRatio || 1,
       })
       const app = this.app
       initDevtools({ app })
@@ -51,15 +53,21 @@ export class App {
          screenHeight: window.innerHeight,
          events: this.app.renderer.events,
          disableOnContextMenu: true,
+         passiveWheel: false, // Prevents page scroll during zoom
+         ticker: this.app.ticker, // Use shared ticker for performance
       })
          .drag()
          .pinch({ percent: 1 })
-         .wheel()
-         .decelerate()
+         .wheel({ smooth: 5 })
+         .decelerate({
+            friction: 0.92,     // Quick slowdown
+            minSpeed: 3,        // Higher value = stops sooner (prevents swimming)
+         })
          .clampZoom({
             minScale: 0.45,
             maxScale: 16,
          })
+
 
       this.viewport = viewport
       this.app.stage.addChild(viewport)

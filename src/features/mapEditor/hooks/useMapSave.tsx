@@ -4,7 +4,9 @@ import { useCreateAsset, useGetPresignedURL, useUploadAsset } from '@/shared/hoo
 import { useUpdateMap } from '@/shared/hooks/maps/useUpdateMap'
 import type { ErrorResponse } from '@/shared/types'
 import type { AxiosError } from 'axios'
-
+//hook used to save the map on mapeditor
+// does many things
+// get a uploadurl,upload new json,update the manifest
 export function useMapSave() {
    const { exportMap, exportManifest, updateMapDetails } = useEditorActions()
    const mapDetails = useMapEditorStore((state) => state.mapDetails)

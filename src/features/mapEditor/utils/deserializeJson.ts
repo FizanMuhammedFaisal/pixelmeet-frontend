@@ -183,7 +183,7 @@ function addTilesetsToStore(tilesets: FinalTilesetType[]) {
 }
 
 async function loadAssets(tilesets: FinalTilesetType[]) {
-   for (const tileset of tilesets) {
-      await PIXI.Assets.load(constructImageUrl(tileset.image))
-   }
+   await Promise.all(
+      tilesets.map((tileset) => PIXI.Assets.load(constructImageUrl(tileset.image))),
+   )
 }
